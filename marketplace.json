@@ -1,0 +1,21 @@
+{
+  "name": "zcode-workbench",
+  "plugins": [
+    {
+      "name": "workbench",
+      "source": "./workbench",
+      "version": "0.1.1",
+      "description": "ZCode workbench side panel: live view of agent tasks, YOLO training runs and system processes.",
+      "displayName": "ZCode Workbench",
+      "displayName_i18n": { "zh-CN": "工作台" },
+      "description_i18n": {
+        "zh-CN": "实时查看 Agent 任务、YOLO 训练与系统进程的 ZCode 侧边面板。"
+      },
+      "author": { "name": "0bit-core", "url": "https://github.com/0bit-core" },
+      "category": "developer-tools",
+      "publisherType": "community",
+      "keywords": ["zcode", "plugin", "mcp-app", "yolo", "monitoring", "workbench"],
+      "componentTypes": ["ui", "mcp", "skill"]
+    }
+  ]
+}

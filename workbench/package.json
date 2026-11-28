@@ -1,0 +1,30 @@
+{
+  "name": "zcode-workbench",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "ZCode side-panel workbench: live agent tasks, YOLO training and system processes.",
+  "license": "MIT",
+  "author": "0bit-core",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0bit-core/zcode-workbench.git"
+  },
+  "homepage": "https://github.com/0bit-core/zcode-workbench",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/core": "2.0.0",
+    "@modelcontextprotocol/ext-apps": "2.0.0",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

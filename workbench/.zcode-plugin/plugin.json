@@ -1,0 +1,37 @@
+{
+  "name": "workbench",
+  "version": "0.1.1",
+  "description": "ZCode workbench side panel: live view of agent tasks, YOLO training runs and system processes.",
+  "description_i18n": {
+    "en": "ZCode workbench side panel: live view of agent tasks, YOLO training runs and system processes.",
+    "zh-CN": "ZCode 工作台侧边面板：实时查看 Agent 任务、YOLO 训练与系统进程。"
+  },
+  "author": { "name": "0bit-core", "url": "https://github.com/0bit-core" },
+  "license": "MIT",
+  "skills": "skills",
+  "mcpServers": {
+    "workbench": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${ZCODE_PLUGIN_ROOT}/dist/server.mjs"],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "timeoutMs": 30000,
+      "env": {
+        "ZCODE_WORKSPACE_ROOT": "${ZCODE_PROJECT_DIR}",
+        "ZCODE_PLUGIN_DATA": "${ZCODE_PLUGIN_DATA}"
+      }
+    }
+  },
+  "ui": {
+    "surfaces": [
+      {
+        "id": "workbench",
+        "title": { "zh-CN": "工作台", "en-US": "Workbench" },
+        "icon": "activity",
+        "server": "workbench",
+        "resourceUri": "ui://workbench/panel.html",
+        "availability": "session"
+      }
+    ]
+  }
+}
