@@ -1,66 +1,68 @@
-# Workbench (ZCode plugin)
+# 工作台（ZCode 插件）
 
-The plugin behind the ZCode Workbench side panel. See the [repository README](../README.md) for the overview and install steps.
+ZCode 工作台侧边面板的插件实现。安装与总览见[仓库根 README](../README.md)。
 
-![Workbench panel](../docs/screenshots/panel-dark.png)
+简体中文 | [English](README.en.md)
 
-## What it shows
+![工作台](../docs/screenshots/panel-dark.png)
 
-- **Agent tasks** — subagents from `~/.zcode/cli/agents/*/agent_*/metadata.json` (profile, status, duration, tokens, tool count), active sessions from the rollout logs, and recent background command output from `~/.zcode/cli/exec/`.
-- **YOLO training** — the newest `runs/train/<exp>/results.csv` row (epoch, mAP50, mAP50-95, precision, recall), a mAP50 sparkline, `args.yaml`, `weights/best.pt`, dataset counts, `experiments.csv` rows, and the training process.
-- **System** — CPU and memory (PowerShell CIM), GPU utilization/memory/temperature/power (`nvidia-smi`), and Python/Node processes with truncated command lines.
+## 显示内容
 
-## Tools
+- **Agent 任务**：从 `~/.zcode/cli/agents/*/agent_*/metadata.json` 读取子代理（类型、状态、耗时、Token、工具次数），从 rollout 日志读取活动会话，从 `~/.zcode/cli/exec/` 读取最近后台命令输出。
+- **YOLO 训练**：最新 `runs/train/<exp>/results.csv` 行（epoch、mAP50、mAP50-95、Precision、Recall）、mAP50 迷你曲线、`args.yaml`、`weights/best.pt`、数据集计数、`experiments.csv`，以及训练进程。
+- **系统**：CPU/内存（PowerShell CIM）、GPU 利用率/显存/温度/功耗（`nvidia-smi`）、Python/Node 进程及截断的命令行。
 
-| Tool | Purpose |
+## 工具
+
+| 工具 | 用途 |
 | --- | --- |
-| `open_workbench` | Open the side panel (tool metadata declares `ui.resourceUri` + `openai/ui` fullscreen) and return a snapshot |
-| `get_snapshot` | Return `{ agents, training, system }`; the panel polls this every 3 s |
+| `open_workbench` | 打开侧边面板（工具元数据声明 `ui.resourceUri` + `openai/ui` fullscreen），并返回快照 |
+| `get_snapshot` | 返回 `{ agents, training, system }`；面板每 3 秒轮询 |
 
-Both tools are read-only. The panel cannot kill or stop processes.
+两个工具都是只读的，面板不能结束或停止任何进程。
 
-## Configuration
+## 配置
 
-Training root resolution order:
+训练根目录解析顺序：
 
-1. `config.json` in `ZCODE_PLUGIN_DATA` → `{"yoloRoot": "D:/path/to/project"}`
-2. `WORKBENCH_YOLO_ROOT` environment variable
-3. current working directory (the ZCode project directory)
+1. `ZCODE_PLUGIN_DATA` 下的 `config.json` → `{"yoloRoot": "D:/path/to/project"}`
+2. 环境变量 `WORKBENCH_YOLO_ROOT`
+3. 当前工作目录（ZCode 项目目录）
 
-## Build
+## 构建
 
-Requires Node 20+.
+需要 Node 20+。
 
 ```bash
 npm install
 npm run build     # dist/server.mjs + dist/ui/panel.html
-npm run smoke     # MCP stdio handshake, tools, panel resource
+npm run smoke     # MCP stdio 握手、工具、面板资源
 ```
 
-The build bundles all runtime dependencies with esbuild; `node_modules` is not needed at install time. The panel is inlined into a single HTML file (host limit: 4 MiB).
+构建用 esbuild 打包全部运行时依赖；安装时不需要 `node_modules`。面板内联为单个 HTML 文件（宿主上限 4 MiB）。
 
-## Local preview
+## 本地预览
 
-`npm run build` also writes `dev/preview.html` with mock data. Serve it with any static server and open it in a browser to check layout and dark/light themes without ZCode.
+`npm run build` 还会用 mock 数据生成 `dev/preview.html`。用任意静态服务器打开，即可在浏览器里检查布局与深/浅色主题，无需启动 ZCode。
 
-## Files
+## 文件
 
 ```
-.zcode-plugin/plugin.json   manifest (MCP server + ui.surfaces)
-src/server/main.mjs         MCP server and data collectors
-src/ui/                     panel HTML/CSS/JS
-scripts/build.mjs           esbuild bundle + HTML inlining
-scripts/smoke.mjs           MCP protocol smoke test
-skills/workbench/SKILL.md   tells the agent when to open/read the workbench
+.zcode-plugin/plugin.json   清单（MCP server + ui.surfaces）
+src/server/main.mjs         MCP 服务与数据采集
+src/ui/                     面板 HTML/CSS/JS
+scripts/build.mjs           esbuild 打包 + HTML 内联
+scripts/smoke.mjs           MCP 协议冒烟测试
+skills/workbench/SKILL.md   告诉 Agent 何时打开/读取工作台
 ```
 
-## Troubleshooting
+## 排障
 
-- **Panel not listed** — check `~/.zcode/cli/log/zcode-*.jsonl` for `plugin_manifest_invalid`. The plugin directory name must equal the manifest `name`, and `ui.surfaces[].server` must match a key in `mcpServers`.
-- **Empty training card** — `runs/train` has no `results.csv` yet; the panel shows an "尚未开始训练" empty state.
-- **No GPU data** — `nvidia-smi` was not found in PATH, `%SystemRoot%\System32` or the NVSMI directory; the panel degrades gracefully.
-- **Panel unavailable** — plugin panels require ZCode Desktop with a local workspace; remote/web sessions do not render them.
+- **面板没有出现**：检查 `~/.zcode/cli/log/zcode-*.jsonl` 是否有 `plugin_manifest_invalid`。插件目录名必须等于清单 `name`，且 `ui.surfaces[].server` 必须是 `mcpServers` 里的键。
+- **训练卡为空**：`runs/train` 下还没有 `results.csv`，面板会显示「尚未开始训练」空状态。
+- **没有 GPU 数据**：PATH、`%SystemRoot%\System32` 或 NVSMI 目录下找不到 `nvidia-smi`，面板会自动降级。
+- **面板不可用**：插件面板需要 ZCode Desktop 的本地工作区；远程/网页会话不会渲染。
 
-## License
+## 许可证
 
 MIT
